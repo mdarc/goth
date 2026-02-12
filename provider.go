@@ -44,6 +44,14 @@ func UseProviders(viders ...Provider) {
 	}
 }
 
+// AddNamedProvider adds a provider with the specified name.
+// This is useful when you want to have multiple providers of the same type (e.g. two Facebook providers).
+func AddNamedProvider(name string, provider Provider) {
+	providersHat.Lock()
+	defer providersHat.Unlock()
+	providers[name] = provider
+}
+
 // GetProviders returns a list of all the providers currently in use.
 func GetProviders() Providers {
 	return providers
